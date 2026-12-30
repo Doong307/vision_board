@@ -8,6 +8,7 @@ export type Template = (typeof layouts.items)[number];
 export type Options = {
   background?: string;
   stickers?: string[];
+  stickerItems?: { key: string; id: string; x: number; y: number; scale: number }[];
   font?: string;
   paper?: string;
   size?: number;
@@ -125,9 +126,8 @@ export function available(t: Template) {
 }
 export function chosen(t: Template, o: Options) {
   const allowed = available(t);
-  return (o.stickers ?? t.stickers)
+  return (o.stickerItems?.map((item) => item.id) ?? o.stickers ?? t.stickers)
     .filter((id) => allowed.some((s) => s.id === id))
-    .slice(0, t.anchors.length);
 }
 const images = new Map<string, Promise<HTMLImageElement | null>>();
 function load(path: string) {

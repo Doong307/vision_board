@@ -283,10 +283,11 @@ export function paint(
     });
   a.icons.forEach((img, i) => {
     if (!img) return;
-    const [x, y, r, k, z = 200 + i] = t.anchors[i],
+    const item = o.stickerItems?.[i];
+    const [ax, ay, r, k, z = 200 + i] = t.anchors[i % t.anchors.length],
       icon = a.selected[i];
     const scale =
-      (Math.min(k * w, height * 0.23) * icon.scale) /
+      (Math.min(k * w, height * 0.23) * icon.scale * (item?.scale ?? 1)) /
       Math.max(icon.width, icon.height);
     const dw = icon.width * scale,
       dh = icon.height * scale;
@@ -294,7 +295,7 @@ export function paint(
       z,
       draw: () => {
         ctx.save();
-        ctx.translate(w * x, height * y);
+        ctx.translate(w * (item?.x ?? ax), height * (item?.y ?? ay));
         ctx.rotate((r * Math.PI) / 180);
         ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
         ctx.restore();

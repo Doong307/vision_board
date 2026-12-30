@@ -124,21 +124,31 @@ export function Customize({
       )}
       {panel === "Nhãn dán" && (
         <>
-          <p>
-            Chạm để thêm hoặc gỡ · {ids.length}/{t.anchors.length}
-          </p>
+          <p>Cậu chạm nhãn dán để thêm, rồi kéo nhãn dán trên bản xem trước để di chuyển nhé.</p>
+          <div className="flex flex-wrap gap-2">
+            {(o.stickerItems ?? ids.map((id, i) => ({ key: `default-${i}`, id, x: t.anchors[i % t.anchors.length][0], y: t.anchors[i % t.anchors.length][1], scale: 1 }))).map((item, i) => (
+              <div className="flex items-center gap-2" key={item.key}>
+                <span>{available(t).find((x) => x.id === item.id)?.name ?? item.id}</span>
+                <input aria-label={`Kích thước nhãn dán ${i + 1}`} type="range" min="0.4" max="2.5" step="0.05" value={item.scale} onChange={(e) => {
+                  const items = o.stickerItems ?? ids.map((id, j) => ({ key: `default-${j}`, id, x: t.anchors[j % t.anchors.length][0], y: t.anchors[j % t.anchors.length][1], scale: 1 }));
+                  change({ ...o, stickerItems: items.map((x) => x.key === item.key ? { ...x, scale: +e.target.value } : x) });
+                }} />
+                <Button size="icon-xs" variant="ghost" aria-label={`Xóa nhãn dán ${i + 1}`} onClick={() => {
+                  const items = o.stickerItems ?? ids.map((id, j) => ({ key: `default-${j}`, id, x: t.anchors[j % t.anchors.length][0], y: t.anchors[j % t.anchors.length][1], scale: 1 }));
+                  change({ ...o, stickerItems: items.filter((x) => x.key !== item.key) });
+                }}>×</Button>
+              </div>
+            ))}
+          </div>
           {groups(
             available(t),
-            ids,
-            (id) =>
-              change({
-                ...o,
-                stickers: ids.includes(id)
-                  ? ids.filter((x) => x !== id)
-                  : [...ids, id],
-              }),
-            false,
-            ids.length >= t.anchors.length,
+            [],
+            (id) => {
+              const items = o.stickerItems ?? ids.map((old, i) => ({ key: `default-${i}`, id: old, x: t.anchors[i % t.anchors.length][0], y: t.anchors[i % t.anchors.length][1], scale: 1 }));
+              const i = items.length;
+              const anchor = t.anchors[i % t.anchors.length];
+              change({ ...o, stickerItems: [...items, { key: `${Date.now()}-${Math.random()}`, id, x: anchor[0], y: anchor[1], scale: 1 }] });
+            },
           )}
         </>
       )}

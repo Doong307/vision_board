@@ -18,7 +18,7 @@ const patterns = {
   "Sọc xanh": "pattern-blue-stripe",
   "Nơ": "pattern-ribbon",
 };
-const initial = "Ước mơ của mình";
+const initial = "Ước mơ của tớ";
 
 function Palette() {
   const [message, setMessage] = useState("");
@@ -132,7 +132,7 @@ export default function DesignSystem() {
       </nav>
       <header className="pattern-pink-stripe grid place-items-center rounded-lg border px-4 py-10">
         <div className="relative rounded-lg border bg-card px-6 py-8 text-center shadow-paper sm:px-16">
-          <img src="/assets/stickers/cherry-bow.svg" alt="" className="absolute -top-11 left-1/2 size-20 -translate-x-1/2 -rotate-6" />
+          <img src="/assets/retro-coquette/assets/stickers/little-joys/cherry-bow.png" alt="" className="absolute -top-11 left-1/2 size-20 -translate-x-1/2 -rotate-6" />
           <h1 className="display text-primary">Design System</h1>
           <p className="mt-2 font-medium text-navy">Strawberry &amp; Blueberry · V2.2</p>
         </div>
@@ -142,16 +142,16 @@ export default function DesignSystem() {
         <h2>Kiểu chữ</h2>
         <div className="grid gap-6 md:grid-cols-2">
           <Card>
-            <CardHeader><CardTitle>Imperial Script</CardTitle><CardDescription>Chữ trang trí và trích dẫn · 400</CardDescription></CardHeader>
+            <CardHeader><CardTitle>Great Vibes</CardTitle><CardDescription>Chữ trang trí và trích dẫn · 400</CardDescription></CardHeader>
             <CardContent className="grid gap-3">
-              <p className="script-title">Ước mơ của mình</p>
+              <p className="script-title">Ước mơ của tớ</p>
               <p className="quote text-primary">Tự do và yêu thương</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader><CardTitle>Plus Jakarta Sans</CardTitle><CardDescription>Tiêu đề · 600–700 / Nội dung · 400 / Nhãn · 500–600</CardDescription></CardHeader>
             <CardContent className="grid gap-3">
-              <p className="text-xl font-bold">Điều mình mong muốn</p>
+              <p className="text-xl font-bold">Điều tớ mong muốn</p>
               <p className="font-semibold">Chọn ảnh cho bảng ước mơ</p>
               <small>Chọn 2–6 ảnh · JPG, PNG, WebP</small>
             </CardContent>

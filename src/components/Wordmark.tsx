@@ -1,4 +1,4 @@
-import wordmark from "../../Manifestopia Burgundy Sticker Wordmark.png";
+import wordmark from "../../Manifestopia Retro Script Logo.png";
 
 export function Wordmark() {
   return (

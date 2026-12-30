@@ -39,14 +39,14 @@ import "./editor.css";
 
 type Photo = HTMLCanvasElement;
 const sample = Promise.all(
-  [0, 1, 2, 3, 4, 5].map((i) => readPhoto("/" + i + ".webp")),
+  ["sample-travel.jpg", "sample-flowers.jpg", "sample-food.jpg", "sample-mountains.jpg", "sample-home.jpg", "sample-driving.jpg"].map((name) => readPhoto("/" + name)),
 );
 export default function App() {
   const [demo, setDemo] = useState<Photo[]>([]),
     [photos, setPhotos] = useState<Photo[]>([]);
   const [style, setStyle] = useState("Editorial"),
     [lock, setLock] = useState(true);
-  const [quotes, setQuotes] = useState(["", "", ""]),
+  const [quotes, setQuotes] = useState(["", "", "", ""]),
     [panel, setPanel] = useState("Bố cục");
   const [options, change] = useState<Options>({});
   const writing = panel === "Chữ";
@@ -69,6 +69,9 @@ export default function App() {
     a * b <= 5000000;
   const canvas = useRef<HTMLCanvasElement>(null),
     picker = useRef<HTMLInputElement>(null);
+  const [replaceIndex, setReplaceIndex] = useState<number | null>(null);
+  const [slotMenuIndex, setSlotMenuIndex] = useState<number | null>(null);
+  const stickerDrag = useRef<string | null>(null);
   const [output, setOutput] = useState<{ file: File; url: string } | null>(
     null,
   );
@@ -85,7 +88,7 @@ export default function App() {
   useEffect(() => {
     sample
       .then(setDemo)
-      .catch(() => warn("Ảnh mẫu chưa hiện lên. Bạn cứ chọn ảnh của mình nhé."));
+      .catch(() => warn("Ảnh mẫu chưa hiện lên. Cậu chọn ảnh của cậu nhé."));
   }, []);
   useEffect(() => {
     let active = true,
@@ -147,15 +150,28 @@ export default function App() {
     };
   }, [images, template, options, preset, lock, quotes, w, h, ready, retry]);
 
-  async function add(files: File[]) {
+  async function add(files: File[], targetIndex: number | null = null) {
     if (!files.length || busy) return;
     loading(true);
     warn("");
     const next = [...photos],
       messages = new Set<string>();
     for (const file of files) {
+      if (targetIndex !== null && next[targetIndex]) {
+        try {
+          const heic = /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name);
+          if (!heic && !/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) throw Error();
+          next[targetIndex] = await readPhoto(file);
+          targetIndex = null;
+          continue;
+        } catch {
+          messages.add("Tớ chưa mở được ảnh này. Cậu thử ảnh JPG, PNG hoặc WebP nhé.");
+          targetIndex = null;
+          continue;
+        }
+      }
       if (next.length === 6) {
-        messages.add("Đủ 6 ảnh rồi! Muốn đổi ảnh, bạn gỡ bớt một tấm nhé.");
+        messages.add("Đủ 6 ảnh rồi! Muốn đổi ảnh, cậu xóa bớt một tấm nhé.");
         break;
       }
       const heic = /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name);
@@ -170,14 +186,25 @@ export default function App() {
       } catch {
         messages.add(
           heic
-            ? "Máy bạn chưa đọc được ảnh HEIC/HEIF. Thử đổi sang JPG nhé."
-            : "Mình đã bỏ qua ảnh không mở được. Bạn thử ảnh JPG, PNG hoặc WebP nhé.",
+            ? "Máy cậu chưa mở được ảnh HEIC/HEIF. Cậu thử đổi sang JPG nhé."
+            : "Tớ bỏ qua ảnh chưa mở được. Cậu thử ảnh JPG, PNG hoặc WebP nhé.",
         );
       }
     }
     setPhotos(next);
     warn([...messages].join(" "));
     loading(false);
+  }
+  function movePhoto(index: number, direction: -1 | 1) {
+    const target = index + direction;
+    if (target < 0 || target >= photos.length) return;
+    const next = [...photos];
+    [next[index], next[target]] = [next[target], next[index]];
+    setPhotos(next);
+  }
+  function choosePhoto(index?: number) {
+    setReplaceIndex(index ?? null);
+    picker.current?.click();
   }
   function download() {
     if (!output) return;
@@ -208,7 +235,7 @@ export default function App() {
     setStyle("Editorial");
     setPreset(0);
     setLock(true);
-    setQuotes(["", "", ""]);
+    setQuotes(["", "", "", ""]);
     setPanel("Bố cục");
     change({});
     warn("");
@@ -256,7 +283,30 @@ export default function App() {
             width: "min(68%, calc(var(--height) * " + w / h + "))",
           }}
         >
-          <canvas ref={canvas} />
+          <canvas ref={canvas}
+            role="img"
+            aria-label={ready ? "Bản xem thử vision board với ảnh cậu đã chọn" : "Bản xem thử với ảnh mẫu"}
+            onPointerDown={(e) => {
+              const items = options.stickerItems;
+              if (!items?.length || panel !== "Nhãn dán") return;
+              const rect = e.currentTarget.getBoundingClientRect();
+              const x = (e.clientX - rect.left) / rect.width;
+              const y = (e.clientY - rect.top) / rect.height;
+              const hit = [...items].reverse().find((item) => Math.abs(item.x - x) < 0.14 && Math.abs(item.y - y) < 0.14);
+              if (!hit) return;
+              stickerDrag.current = hit.key;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              e.preventDefault();
+            }}
+            onPointerMove={(e) => {
+              if (!stickerDrag.current || !canvas.current) return;
+              const rect = canvas.current.getBoundingClientRect();
+              const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+              const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+              change({ ...options, stickerItems: options.stickerItems?.map((item) => item.key === stickerDrag.current ? { ...item, x, y } : item) });
+            }}
+            onPointerUp={() => { stickerDrag.current = null; }}
+            style={{ touchAction: "none", cursor: panel === "Nhãn dán" ? "grab" : undefined }} />
           <i />
           {lock ? (
             <>
@@ -299,8 +349,8 @@ export default function App() {
       </div>
       <small>
         {ready
-          ? "Đây là bản xem thử. Điện thoại có thể cắt bớt viền ảnh."
-          : "Ảnh mẫu · Thử ghép ảnh của bạn nhé!"}
+          ? "Đây là bản xem thử. Điện thoại có thể cắt bớt viền ảnh nhé."
+          : "Ảnh mẫu · Cậu thử ghép ảnh của cậu nhé!"}
       </small>
     </section>
   );
@@ -315,22 +365,22 @@ export default function App() {
           </Button>
         </div>
       </header>
-      <main data-editing={photos.length > 0}>
+      <a className="skip-link" href="#main-content">Đến nội dung chính</a>
+      <main id="main-content" data-editing={photos.length > 0}>
         <section className="editor">
           <div className="intro">
+            <div className="intro-sparkles" aria-hidden="true">
+              <span>✦</span><span>✧</span><span>✦</span>
+            </div>
             <h1>
-              Tạo{" "}
-              <em>
-                vision board
-                <svg viewBox="0 0 180 12" aria-hidden="true">
-                  <path d="M1 9Q77 -6 176 5L179 9Q96 4 6 12Z" />
-                </svg>
-              </em>
+              Manifest điều cậu mơ. {" "}
+              <em>Vision board của riêng cậu.</em>
             </h1>
-            <p>Ghép những bức ảnh bạn yêu thích rồi lưu làm hình nền điện thoại.</p>
+            <p>Gom những điều cậu muốn hướng tới thành hình nền để mỗi ngày đều nhớ về chúng.</p>
           </div>
           <div
             className="upload"
+            aria-busy={busy}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault();
@@ -344,86 +394,42 @@ export default function App() {
               hidden
               accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
               onChange={(e) => {
-                void add(Array.from(e.target.files || []));
+                void add(Array.from(e.target.files || []), replaceIndex);
+                setReplaceIndex(null);
                 e.target.value = "";
               }}
             />
-            {photos.length ? (
-              <>
-                <div className="flex items-center justify-between">
-                  <h2>Ảnh của bạn ({photos.length}/6)</h2>
-                  <Button
-                    disabled={busy}
-                    variant="ghost"
-                    onClick={() => open("Tạo mới")}
-                  >
-                    <RotateCcw />
-                    Tạo mới
-                  </Button>
-                </div>
-                <div className="strip">
-                  {photos.map((img, i) => (
-                    <div key={i}>
-                      <canvas
-                        ref={(el) => {
-                          if (el) {
-                            el.width = img.width * 0.12 || 1;
-                            el.height = img.height * 0.12 || 1;
-                            el.getContext("2d")!.drawImage(
-                              img,
-                              0,
-                              0,
-                              el.width,
-                              el.height,
-                            );
-                          }
-                        }}
-                      />
-                      <Button
-                        disabled={busy}
-                        aria-label={"Xóa ảnh " + (i + 1)}
-                        size="icon-xs"
-                        onClick={() => {
-                          setPhotos(photos.filter((x) => x !== img));
-                          warn("");
-                        }}
-                      >
-                        <X />
-                      </Button>
-                    </div>
-                  ))}
-                  {photos.length < 6 && (
-                    <Button
-                      disabled={busy}
-                      variant="outline"
-                      aria-label="Thêm ảnh"
-                      onClick={() => picker.current?.click()}
-                    >
-                      <Plus />
-                    </Button>
-                  )}
-                </div>
-                {!ready && <p>Thêm 1 tấm nữa là ghép được rồi!</p>}
-              </>
-            ) : (
-              <div className="drop">
-                <Button
-                  size="lg"
-                  disabled={busy}
-                  onClick={() => picker.current?.click()}
-                >
-                  <ImagePlus data-icon="inline-start" />
-                  Chọn ảnh
-                </Button>
-                <p>
-                  Chọn 2–6 ảnh <span>·</span> JPG, PNG, WebP
-                </p>
+            <div className="upload-heading">
+              <div>
+                <h2>Ảnh của cậu ({photos.length}/6)</h2>
+                <p>Chạm ô để thêm hoặc chọn lại ảnh · Giữ thứ tự như trên board</p>
               </div>
-            )}
-            {busy && <p role="status">Đang mở ảnh của bạn…</p>}
+              {photos.length > 0 && <Button disabled={busy} variant="ghost" onClick={() => open("Tạo mới")}><RotateCcw /> Tạo mới</Button>}
+            </div>
+            <div className="strip" aria-label="Sắp xếp ảnh cho vision board">
+              {Array.from({ length: 6 }, (_, i) => {
+                const img = photos[i];
+                return (
+                  <div className={img ? "photo-slot filled" : "photo-slot"} key={i}>
+                    <Button className="slot-image" disabled={busy} variant="ghost" aria-label={img ? `Ảnh ${i + 1}, mở thao tác` : `Thêm ảnh ${i + 1}`} onClick={() => img ? (setSlotMenuIndex(i), open(`Ảnh ${i + 1}`)) : choosePhoto(i)}>
+                      {img ? <canvas ref={(el) => { if (el) { el.width = 96; el.height = 96; el.getContext("2d")?.drawImage(img, 0, 0, 96, 96); } }} /> : <Plus />}
+                    </Button>
+                  </div>
+                );
+              })}
+            </div>
+            <Button className="choose-photos" size="lg" disabled={busy} onClick={() => choosePhoto()}>
+              <ImagePlus /> {photos.length ? "Thêm ảnh" : "Chọn ảnh"}
+            </Button>
+            {!ready && photos.length > 0 && <p>Thêm {2 - photos.length} ảnh nữa là tớ ghép được rồi!</p>}
+            {busy && <p role="status">Tớ đang mở ảnh của cậu…</p>}
             {error && <p role="alert">{error}</p>}
           </div>
           <section className="templates">
+            <div className="action-intro">
+              <span className="action-intro-sparkle" aria-hidden="true">✦</span>
+              <div><h2>Chỉnh board của cậu</h2><p>Chạm một mục để bắt đầu</p></div>
+            </div>
             <ToggleGroup
               className="mode tabs"
               aria-label="Tùy chỉnh"
@@ -432,8 +438,9 @@ export default function App() {
                 if (v.length) setPanel(v[0]);
               }}
             >
-              {["Bố cục", "Nền", "Nhãn dán", "Chữ"].map((x) => (
+              {["Bố cục", "Nền", "Nhãn dán", "Chữ"].map((x, i) => (
                 <ToggleGroupItem value={x} key={x}>
+                  <span className="tab-glyph" aria-hidden="true">{["▦", "◒", "✧", "Aa"][i]}</span>
                   {x}
                 </ToggleGroupItem>
               ))}
@@ -461,7 +468,7 @@ export default function App() {
             {writing && (
               <div className="words">
                 <h2>
-                  Lời nhắn gửi mình <small>Tùy chọn</small>
+                  Lời nhắn gửi cậu <small>Tùy chọn</small>
                 </h2>
                 <FieldGroup>
                   {quotes.map((q, i) => (
@@ -470,9 +477,10 @@ export default function App() {
                         aria-label={"Câu " + (i + 1)}
                         placeholder={
                           [
-                            "Mình cứ đi theo nhịp của mình",
-                            "Dành thời gian cho điều mình mê",
-                            "Hẹn mình ở Paris nhé!",
+                            "Chậm cũng được, miễn là cậu đừng dừng lại",
+                            "Mọi nỗ lực rồi sẽ được đền đáp",
+                            "You can do it!",
+                            "Mình thu hút những điều tốt đẹp đến với mình",
                           ][i]
                         }
                         value={q}
@@ -507,7 +515,7 @@ export default function App() {
             )}
           </section>
           <div className="actions">
-            {failed && <span role="alert">Mình chưa ghép được ảnh. </span>}
+            {failed && <span role="alert">Tớ chưa ghép được ảnh. </span>}
             <Button
               size="lg"
               disabled={!failed && (!ready || !output || busy)}
@@ -517,7 +525,7 @@ export default function App() {
               {failed
                 ? "Thử lại"
                 : ready && !output
-                  ? "Đang ghép ảnh…"
+                  ? "Tớ đang ghép ảnh…"
                   : "Lưu hình nền"}
             </Button>
             <Button
@@ -526,7 +534,7 @@ export default function App() {
               onClick={() => open("Quyền riêng tư")}
             >
               <ShieldCheck />
-              <span>Ảnh chỉ được ghép trên máy bạn</span>
+              <span>Ảnh chỉ được ghép trên máy cậu</span>
             </Button>
           </div>
         </section>
@@ -545,6 +553,14 @@ export default function App() {
               Manifestopia
             </DialogDescription>
           </DialogHeader>
+          {modal.startsWith("Ảnh ") && slotMenuIndex !== null && photos[slotMenuIndex] && (
+            <div className="slot-sheet-actions">
+              <Button className="w-full justify-start" onClick={() => { choosePhoto(slotMenuIndex); open(""); }}><ImagePlus /> Chọn lại ảnh này</Button>
+              <Button className="w-full justify-start" disabled={slotMenuIndex === 0} onClick={() => { movePhoto(slotMenuIndex, -1); open(""); }}><ChevronRight className="point-left" /> Đưa sang trái</Button>
+              <Button className="w-full justify-start" disabled={slotMenuIndex === photos.length - 1} onClick={() => { movePhoto(slotMenuIndex, 1); open(""); }}><ChevronRight /> Đưa sang phải</Button>
+              <Button className="w-full justify-start" variant="destructive" onClick={() => { setPhotos(photos.filter((_, index) => index !== slotMenuIndex)); setSlotMenuIndex(null); warn(""); open(""); }}><X /> Xóa ảnh</Button>
+            </div>
+          )}
           {modal === "Chọn điện thoại" && (
             <>
               {["iPhone", "Android"].map((group) => (
@@ -589,7 +605,7 @@ export default function App() {
                 ))}
               </FieldGroup>
               <small>
-                Chọn ảnh dọc rộng ít nhất 320 px nhé. Chiều cao không quá 4096 px
+                Cậu chọn ảnh dọc rộng ít nhất 320 px nhé. Chiều cao không quá 4096 px
                 và không quá 3 lần chiều rộng. Giới hạn là 5 triệu pixel.
               </small>
               <Button
@@ -606,8 +622,8 @@ export default function App() {
           )}
           {modal === "Tạo mới" && (
             <>
-              <p>Làm lại từ đầu nhé? Bạn sẽ mất ảnh, lời nhắn và mọi chỉnh sửa trên bảng này. Ảnh gốc trên máy vẫn còn.</p>
-              <Button onClick={reset}>Xóa và tạo mới</Button>
+              <p>Bắt đầu một bảng mới nhé? Ảnh, lời nhắn và các chỉnh sửa trong bảng hiện tại sẽ bị xóa. Ảnh gốc trên máy cậu vẫn còn.</p>
+              <Button onClick={reset}>Xóa bảng hiện tại</Button>
             </>
           )}
           {modal === "Xem trước" && (
@@ -626,33 +642,33 @@ export default function App() {
           {modal === "Quyền riêng tư" && (
             <>
               <p>
-                Mình ghép ảnh ngay trên máy bạn. Ảnh và lời nhắn chỉ nằm trong bộ
+                Tớ ghép ảnh ngay trên máy cậu. Ảnh và lời nhắn chỉ nằm trong bộ
                 nhớ của trang và không gửi lên máy chủ. Nhớ lưu hình nền trước khi
                 tải lại trang nhé, vì lúc đó bản đang làm sẽ mất.
               </p>
               <p>
-                Khi chia sẻ, bạn chọn ứng dụng nhận ảnh. Dịch vụ lưu trữ web có
-                thể ghi lại địa chỉ IP, thời gian truy cập và trình duyệt của bạn.
+                Khi chia sẻ, cậu chọn ứng dụng nhận ảnh. Dịch vụ lưu trữ web có
+                thể ghi lại địa chỉ IP, thời gian truy cập và trình duyệt của cậu.
               </p>
             </>
           )}
           {modal === "Hướng dẫn" && (
             <>
-              <p>1. Chọn 2–6 tấm ảnh bạn thích. Với 5–6 tấm, bạn có nhiều bố cục nhất.</p>
+              <p>1. Chọn 2–6 tấm ảnh cậu thích. Với 5–6 tấm, cậu sẽ có nhiều bố cục nhất.</p>
               <p>
-                2. Chọn bố cục hợp gu rồi vào mục Chữ để nhắn mình vài lời nếu thích.
-                Chọn dòng điện thoại ngay dưới bản xem thử.
+                2. Chọn bố cục hợp gu rồi vào mục Chữ để gửi cậu vài lời nếu thích.
+                Cậu có thể chọn dòng điện thoại ngay dưới bản xem thử.
               </p>
               <p>
                 3. Nhấn Lưu hình nền để lưu vision board dưới dạng PNG. Đồng hồ và biểu tượng chỉ hiện
-                khi xem thử. Điện thoại có thể phóng to hoặc cắt bớt ảnh.
+                khi xem thử. Điện thoại có thể phóng to hoặc cắt bớt ảnh nhé.
               </p>
               <a
                 href="https://github.com/Doong307/vision_board/issues/new"
                 target="_blank"
                 rel="noreferrer"
               >
-                Góp ý trên GitHub (nhớ giữ ảnh riêng tư cho mình nhé){" "}
+                Góp ý trên GitHub (nhớ giữ ảnh riêng tư của cậu nhé){" "}
                 <ChevronRight className="inline size-4" />
               </a>
             </>
@@ -660,17 +676,17 @@ export default function App() {
           {modal === "Lưu hình nền" && output && (
             <>
               <p>
-                Hình nền của bạn sẵn sàng rồi!
+                Vision board của cậu sẵn sàng rồi ✨
               </p>
               <p>
-                <strong>iPhone</strong> · Chọn Lưu hình ảnh hoặc lưu từ Tệp vào
+                <strong>iPhone</strong> · Cậu chọn Lưu hình ảnh hoặc lưu từ Tệp vào
                 Ảnh, rồi vào Cài đặt → Hình nền.
               </p>
               <p>
-                <strong>Android</strong> · Mở ảnh trong Thư viện → Đặt làm hình nền.
+                <strong>Android</strong> · Cậu mở ảnh trong Thư viện → Đặt làm hình nền.
               </p>
               <p>
-                Nếu chưa lưu được, bạn thử mở trang bằng Safari hoặc Chrome
+                Nếu chưa lưu được, cậu thử mở trang bằng Safari hoặc Chrome
                 rồi chọn lại ảnh nhé.
               </p>
               <Button onClick={download}>Tải lại PNG</Button>

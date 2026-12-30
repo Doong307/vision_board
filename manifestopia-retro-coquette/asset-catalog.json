@@ -1,0 +1,436 @@
+{
+  "collection": "Manifestopia — Retro Coquette / Vintage Stationery",
+  "version": "1.0.0",
+  "palette": {
+    "cream": "#FFF4E5",
+    "pearl": "#FFFAF2",
+    "pink": "#E99AAE",
+    "blush": "#F8DCE2",
+    "red": "#B52D43",
+    "rose": "#853044",
+    "blue": "#B4C8DE",
+    "paleBlue": "#E4ECF4",
+    "navy": "#334B65",
+    "ink": "#292923",
+    "green": "#426044",
+    "yellow": "#E9CB79"
+  },
+  "assets": [
+    {
+      "id": "pink-satin-bow",
+      "type": "sticker",
+      "category": "ribbons",
+      "title": "Nơ satin hồng",
+      "titleEn": "pink satin bow",
+      "path": "assets/stickers/ribbons/pink-satin-bow.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 293,
+        "height": 286
+      },
+      "transparent": true
+    },
+    {
+      "id": "cherry-loop-bow",
+      "type": "sticker",
+      "category": "ribbons",
+      "title": "Nơ dây đỏ",
+      "titleEn": "cherry loop bow",
+      "path": "assets/stickers/ribbons/cherry-loop-bow.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 279,
+        "height": 269
+      },
+      "transparent": true
+    },
+    {
+      "id": "blue-gingham-bow",
+      "type": "sticker",
+      "category": "ribbons",
+      "title": "Nơ caro xanh",
+      "titleEn": "blue gingham bow",
+      "path": "assets/stickers/ribbons/blue-gingham-bow.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 304,
+        "height": 261
+      },
+      "transparent": true
+    },
+    {
+      "id": "curling-ribbon",
+      "type": "sticker",
+      "category": "ribbons",
+      "title": "Ruy băng uốn",
+      "titleEn": "curling ribbon",
+      "path": "assets/stickers/ribbons/curling-ribbon.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 273,
+        "height": 282
+      },
+      "transparent": true
+    },
+    {
+      "id": "cherry-bow",
+      "type": "sticker",
+      "category": "little-joys",
+      "title": "Cherry thắt nơ",
+      "titleEn": "cherry bow",
+      "path": "assets/stickers/little-joys/cherry-bow.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 292,
+        "height": 291
+      },
+      "transparent": true
+    },
+    {
+      "id": "strawberry",
+      "type": "sticker",
+      "category": "little-joys",
+      "title": "Dâu tây",
+      "titleEn": "strawberry",
+      "path": "assets/stickers/little-joys/strawberry.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 269,
+        "height": 300
+      },
+      "transparent": true
+    },
+    {
+      "id": "rose-bouquet",
+      "type": "sticker",
+      "category": "little-joys",
+      "title": "Bó hoa hồng",
+      "titleEn": "rose bouquet",
+      "path": "assets/stickers/little-joys/rose-bouquet.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 290,
+        "height": 316
+      },
+      "transparent": true
+    },
+    {
+      "id": "scalloped-heart",
+      "type": "sticker",
+      "category": "little-joys",
+      "title": "Trái tim viền ren",
+      "titleEn": "scalloped heart",
+      "path": "assets/stickers/little-joys/scalloped-heart.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 316,
+        "height": 281
+      },
+      "transparent": true
+    },
+    {
+      "id": "vinyl-record",
+      "type": "sticker",
+      "category": "vintage-keepsakes",
+      "title": "Đĩa vinyl",
+      "titleEn": "vinyl record",
+      "path": "assets/stickers/vintage-keepsakes/vinyl-record.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 296,
+        "height": 295
+      },
+      "transparent": true
+    },
+    {
+      "id": "film-camera",
+      "type": "sticker",
+      "category": "vintage-keepsakes",
+      "title": "Máy ảnh film",
+      "titleEn": "film camera",
+      "path": "assets/stickers/vintage-keepsakes/film-camera.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 323,
+        "height": 231
+      },
+      "transparent": true
+    },
+    {
+      "id": "heart-perfume",
+      "type": "sticker",
+      "category": "vintage-keepsakes",
+      "title": "Nước hoa trái tim",
+      "titleEn": "heart perfume",
+      "path": "assets/stickers/vintage-keepsakes/heart-perfume.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 292,
+        "height": 303
+      },
+      "transparent": true
+    },
+    {
+      "id": "love-letter",
+      "type": "sticker",
+      "category": "stationery",
+      "title": "Phong thư",
+      "titleEn": "love letter",
+      "path": "assets/stickers/stationery/love-letter.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 312,
+        "height": 224
+      },
+      "transparent": true
+    },
+    {
+      "id": "golden-sun",
+      "type": "sticker",
+      "category": "celestial",
+      "title": "Mặt trời vàng",
+      "titleEn": "golden sun",
+      "path": "assets/stickers/celestial/golden-sun.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 300,
+        "height": 300
+      },
+      "transparent": true
+    },
+    {
+      "id": "blue-crescent",
+      "type": "sticker",
+      "category": "celestial",
+      "title": "Trăng lưỡi liềm",
+      "titleEn": "blue crescent",
+      "path": "assets/stickers/celestial/blue-crescent.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 293,
+        "height": 287
+      },
+      "transparent": true
+    },
+    {
+      "id": "cherry-star",
+      "type": "sticker",
+      "category": "celestial",
+      "title": "Ngôi sao đỏ",
+      "titleEn": "cherry star",
+      "path": "assets/stickers/celestial/cherry-star.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 298,
+        "height": 280
+      },
+      "transparent": true
+    },
+    {
+      "id": "cherry-pushpin",
+      "type": "sticker",
+      "category": "stationery",
+      "title": "Ghim đỏ",
+      "titleEn": "cherry pushpin",
+      "path": "assets/stickers/stationery/cherry-pushpin.png",
+      "width": 768,
+      "height": 768,
+      "source": "original AI-generated artwork; extracted from a 1254px sheet",
+      "nativeCrop": {
+        "width": 212,
+        "height": 290
+      },
+      "transparent": true
+    },
+    {
+      "id": "pink-candy-stripe",
+      "type": "pattern",
+      "category": "backgrounds",
+      "title": "Sọc kẹo hồng",
+      "path": "assets/patterns/pink-candy-stripe.webp",
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "portraitPath": "assets/backgrounds/pink-candy-stripe-portrait.webp",
+      "portraitWidth": 1080,
+      "portraitHeight": 1920,
+      "source": "original vector pattern rendered as WebP"
+    },
+    {
+      "id": "pink-ribbon-repeat",
+      "type": "pattern",
+      "category": "backgrounds",
+      "title": "Nơ hồng vintage",
+      "path": "assets/patterns/pink-ribbon-repeat.webp",
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "portraitPath": "assets/backgrounds/pink-ribbon-repeat-portrait.webp",
+      "portraitWidth": 1080,
+      "portraitHeight": 1920,
+      "source": "original vector pattern rendered as WebP"
+    },
+    {
+      "id": "blue-ribbon-repeat",
+      "type": "pattern",
+      "category": "backgrounds",
+      "title": "Nơ xanh vintage",
+      "path": "assets/patterns/blue-ribbon-repeat.webp",
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "portraitPath": "assets/backgrounds/blue-ribbon-repeat-portrait.webp",
+      "portraitWidth": 1080,
+      "portraitHeight": 1920,
+      "source": "original vector pattern rendered as WebP"
+    },
+    {
+      "id": "blue-french-stripe",
+      "type": "pattern",
+      "category": "backgrounds",
+      "title": "Sọc linen xanh Pháp",
+      "path": "assets/patterns/blue-french-stripe.webp",
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "portraitPath": "assets/backgrounds/blue-french-stripe-portrait.webp",
+      "portraitWidth": 1080,
+      "portraitHeight": 1920,
+      "source": "original vector pattern rendered as WebP"
+    },
+    {
+      "id": "ballet-gingham",
+      "type": "pattern",
+      "category": "backgrounds",
+      "title": "Caro ballet",
+      "path": "assets/patterns/ballet-gingham.webp",
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "portraitPath": "assets/backgrounds/ballet-gingham-portrait.webp",
+      "portraitWidth": 1080,
+      "portraitHeight": 1920,
+      "source": "original vector pattern rendered as WebP"
+    },
+    {
+      "id": "petite-floral",
+      "type": "pattern",
+      "category": "backgrounds",
+      "title": "Hoa hồng nhỏ",
+      "path": "assets/patterns/petite-floral.webp",
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "portraitPath": "assets/backgrounds/petite-floral-portrait.webp",
+      "portraitWidth": 1080,
+      "portraitHeight": 1920,
+      "source": "original vector pattern rendered as WebP"
+    },
+    {
+      "id": "blue-scallop",
+      "type": "pattern",
+      "category": "backgrounds",
+      "title": "Vảy scallop xanh",
+      "path": "assets/patterns/blue-scallop.webp",
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "portraitPath": "assets/backgrounds/blue-scallop-portrait.webp",
+      "portraitWidth": 1080,
+      "portraitHeight": 1920,
+      "source": "original vector pattern rendered as WebP"
+    },
+    {
+      "id": "pearl-dots",
+      "type": "pattern",
+      "category": "backgrounds",
+      "title": "Chấm ngọc trai",
+      "path": "assets/patterns/pearl-dots.webp",
+      "width": 512,
+      "height": 512,
+      "repeat": true,
+      "portraitPath": "assets/backgrounds/pearl-dots-portrait.webp",
+      "portraitWidth": 1080,
+      "portraitHeight": 1920,
+      "source": "original vector pattern rendered as WebP"
+    },
+    {
+      "id": "ribbon-portrait",
+      "type": "frame",
+      "category": "frames",
+      "title": "Khung nơ dọc",
+      "path": "assets/frames/ribbon-portrait.png",
+      "width": 900,
+      "height": 1200,
+      "transparent": true,
+      "transparentCenter": true,
+      "source": "original digitally drawn frame"
+    },
+    {
+      "id": "scalloped-note",
+      "type": "frame",
+      "category": "frames",
+      "title": "Khung scallop hồng",
+      "path": "assets/frames/scalloped-note.png",
+      "width": 900,
+      "height": 1200,
+      "transparent": true,
+      "transparentCenter": true,
+      "source": "original digitally drawn frame"
+    },
+    {
+      "id": "oval-keepsake",
+      "type": "frame",
+      "category": "frames",
+      "title": "Khung oval xanh",
+      "path": "assets/frames/oval-keepsake.png",
+      "width": 900,
+      "height": 1200,
+      "transparent": true,
+      "transparentCenter": true,
+      "source": "original digitally drawn frame"
+    },
+    {
+      "id": "postcard",
+      "type": "frame",
+      "category": "frames",
+      "title": "Khung postcard đỏ",
+      "path": "assets/frames/postcard.png",
+      "width": 900,
+      "height": 1200,
+      "transparent": true,
+      "transparentCenter": true,
+      "source": "original digitally drawn frame"
+    }
+  ]
+}

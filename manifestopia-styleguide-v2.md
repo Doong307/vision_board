@@ -31,7 +31,7 @@ Avoid modern corporate SaaS aesthetics, neon, glossy 3D, glassmorphism, unnecess
 
 | Token | Name | HEX | Primary purpose |
 |---|---|---|---|
-| `canvas` | Vanilla Cream | `#FFF4E5` | Default editor shell, paper-like surfaces |
+| `canvas` | Ballet Blush | `#FCEBF0` | Default editor shell, soft pink background |
 | `ink` | Ink | `#292923` | Default text, icons, dark graphic outlines |
 | `pink` | Strawberry Pink | `#E99AAE` | Signature pink stripe, decorative surfaces |
 | `red` / `primary` | Cherry Red | `#B52D43` | Primary CTA, ribbon artwork, active accents |
@@ -39,7 +39,7 @@ Avoid modern corporate SaaS aesthetics, neon, glossy 3D, glassmorphism, unnecess
 | `navy` | Vintage Navy | `#334B65` | Blue-family text and dark accents |
 | `green` | Forest Green | `#426044` | Botanical details, positive accents |
 
-The new art direction proposes Vanilla Cream `#FFF4E5` as the neutral foundation in place of the legacy `#FEF3DB`. Keep Ink `#292923` from the previous style guide. The exact color values are implementation defaults from the latest proposed palette; they may be adjusted if the product owner requests a different final swatch. Imperial Script and Plus Jakarta Sans are the confirmed brand/UI font pairing.
+The editor shell uses Ballet Blush `#FCEBF0` as its soft pink foundation. Default templates use Porcelain Blue `#E4ECF4` as their canvas color. Keep Ink `#292923` from the previous style guide. Imperial Script and Plus Jakarta Sans are the confirmed brand/UI font pairing.
 
 ### Supporting colors and UI semantic tokens
 
@@ -124,7 +124,7 @@ Map these values into the existing project theme system. Do not create a competi
   --font-handwritten: var(--font-display);
 
   /* Foundation */
-  --color-canvas: #FFF4E5;
+  --color-canvas: #FCEBF0;
   --color-surface: #FFFBF5;
   --color-ink: #292923;
   --color-text-primary: var(--color-ink);

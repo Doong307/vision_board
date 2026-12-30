@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource/imperial-script/400.css";
+@import "@fontsource/great-vibes/400.css";
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/caveat";
 
@@ -9,13 +9,13 @@
 
 @theme static {
   /* Typography */
-  --font-display: "Imperial Script", "Brush Script MT", cursive;
+  --font-display: "Great Vibes", "Brush Script MT", cursive;
   --font-body: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --font-heading: var(--font-body);
   --font-handwritten: var(--font-display);
 
   /* Foundation */
-  --color-canvas: #FFF4E5;
+  --color-canvas: #FCEBF0;
   --color-surface: #FFFBF5;
   --color-ink: #292923;
   --color-text-primary: var(--color-ink);
@@ -124,7 +124,7 @@
     font-weight: 600;
     text-wrap: balance;
   }
-  h1 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 700; line-height: 1.25; }
+  h1 { font-family: var(--font-display); font-size: clamp(40px, 6vw, 80px); font-weight: 400; line-height: 1.35; }
   h2 { font-size: clamp(24px, 2.5vw, 28px); line-height: 1.3; }
   h3 { font-size: 22px; line-height: 1.35; }
   .display, .quote, .script-title {
@@ -137,6 +137,10 @@
   small { font-size: 13px; line-height: 1.45; color: var(--muted-foreground); }
   button, input { transition-duration: var(--duration-fast); }
   button, a { cursor: pointer; }
+button, a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
   button:disabled { cursor: not-allowed; }
 }
 
@@ -202,6 +206,6 @@
 }
 
 .pattern-ribbon {
-  background: var(--color-surface) url("/assets/backgrounds/cherry-ribbon.svg") repeat;
+  background: var(--color-surface) url("/assets/retro-coquette/assets/patterns/pink-ribbon-repeat.webp") repeat;
   background-size: 128px;
 }

@@ -27,6 +27,7 @@
     "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@fontsource/great-vibes": "^6.0.2",
     "@fontsource/imperial-script": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",

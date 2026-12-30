@@ -16,7 +16,7 @@ try {
     const script = page.locator(route === "/" ? ".intro em" : ".display");
     assert.deepEqual(await script.evaluate(el => {
       const style = getComputedStyle(el);
-      return [style.fontFamily.includes("Imperial Script"), style.fontWeight, style.fontStyle];
+      return [style.fontFamily.includes("Great Vibes"), style.fontWeight, style.fontStyle];
     }), [true, "400", "normal"]);
     for (const width of [320, 360, 820, 1280]) {
       await page.setViewportSize({ width, height: 920 });
@@ -51,7 +51,7 @@ try {
     for (const [fg,bg,ratio] of contrasts) assert.ok(ratio >= 4.5, fg + "/" + bg + " " + ratio);
 
     const fonts = await page.evaluate(async () =>
-      Promise.all(['400 44px "Imperial Script"', '700 32px "Plus Jakarta Sans Variable"', '500 14px "Plus Jakarta Sans Variable"'].map(async font =>
+      Promise.all(['400 44px "Great Vibes"', '700 32px "Plus Jakarta Sans Variable"', '500 14px "Plus Jakarta Sans Variable"'].map(async font =>
         (await document.fonts.load(font, "Ước mơ của mình · Tự do và yêu thương · Điều mình mong muốn")).length)));
     assert.ok(fonts.every(n => n >= 2));
     await page.getByText("#B52D43", {exact:true}).waitFor();
