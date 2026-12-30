@@ -1,3 +1,4 @@
+import { X } from "./components/icons";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -136,7 +137,7 @@ export function Customize({
                 <Button size="icon-xs" variant="ghost" aria-label={`Xóa nhãn dán ${i + 1}`} onClick={() => {
                   const items = o.stickerItems ?? ids.map((id, j) => ({ key: `default-${j}`, id, x: t.anchors[j % t.anchors.length][0], y: t.anchors[j % t.anchors.length][1], scale: 1 }));
                   change({ ...o, stickerItems: items.filter((x) => x.key !== item.key) });
-                }}>×</Button>
+                }}><X /></Button>
               </div>
             ))}
           </div>

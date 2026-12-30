@@ -31,4 +31,4 @@ For mobile emulation, use `MOBILE=1 npm test` for Chrome on a Pixel profile or `
 
 The V2 additions are original SVG artwork. The three new repeat tiles are `pink-stripe`, `blue-stripe` and `cherry-ribbon`. The transparent `cherry-bow` sticker uses a pearl contour. The 3:2 overlay `public/assets/frames/postcard.svg` has a transparent opening and is demonstrated in the design system only.
 
-The UI symbols in `src/components/icons.tsx` are adapted from [Iconfolk](https://iconfolk.com/). Each comment identifies the source slug. The down chevron rotates the right chevron. Plus, close and loading are locally drawn SVG controls. Keep functional symbols out of the exportable asset catalog and follow the [Iconfolk license](https://iconfolk.com/license/).
+The UI symbols in `src/components/icons.tsx` come from the supplied Doodle Icons SVG set. Comments identify the source files. Plus rotates the cross, and loading animates the sync symbol. Keep these controls out of the exportable asset catalog.

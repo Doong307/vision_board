@@ -7,7 +7,10 @@ import { FieldGroup, Field, FieldLabel, FieldError } from "@/components/ui/field
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Check, Maximize2, RotateCcw, ImagePlus, Download, LockKeyhole, LayoutGrid, Smartphone } from "@/components/icons";
+import { Maximize2, RotateCcw } from "@/components/icons";
+import * as icons from "@/components/icons";
+
+const doodles = Array.from(new Set(Object.values(icons)));
 
 const colors = [
   "primary", "pink", "pink-soft", "blue", "blue-soft", "navy", "green", "yellow",
@@ -198,11 +201,11 @@ export default function DesignSystem() {
       </section>
 
       <section className="grid gap-4">
-        <h2>Biểu tượng Iconfolk</h2>
+        <h2>Biểu tượng Doodle Icons</h2>
         {[16,20,24].map(size => (
           <div key={size} className="flex flex-wrap items-center gap-4">
             <small>{size} px</small>
-            {[ImagePlus,Download,LockKeyhole,LayoutGrid,Smartphone,Maximize2,Check].map((Icon,i) => <Icon key={i} width={size} height={size} />)}
+            {doodles.map((Icon,i) => <Icon key={i} width={size} height={size} />)}
           </div>
         ))}
       </section>
