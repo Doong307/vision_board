@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "torn",
+      "name": "Torn",
+      "category": "Paper",
+      "order": 0,
+      "active": true,
+      "color": "#fffdf4",
+      "shape": "torn",
+      "asset": "",
+      "decoration": ""
+    },
+    {
+      "id": "sticky",
+      "name": "Sticky",
+      "category": "Paper",
+      "order": 1,
+      "active": true,
+      "color": "#fff1ab",
+      "shape": "sticky",
+      "asset": "",
+      "decoration": ""
+    },
+    {
+      "id": "lined",
+      "name": "Lined",
+      "category": "Paper",
+      "order": 2,
+      "active": true,
+      "color": "#fffdf8",
+      "shape": "lined",
+      "asset": "",
+      "decoration": ""
+    },
+    {
+      "id": "grid",
+      "name": "Grid",
+      "category": "Paper",
+      "order": 3,
+      "active": true,
+      "color": "#f5fcff",
+      "shape": "grid",
+      "asset": "",
+      "decoration": ""
+    },
+    {
+      "id": "ticket",
+      "name": "Ticket",
+      "category": "Paper",
+      "order": 4,
+      "active": true,
+      "color": "#ffeced",
+      "shape": "ticket",
+      "asset": "",
+      "decoration": ""
+    },
+    {
+      "id": "tape",
+      "name": "Tape",
+      "category": "Paper",
+      "order": 5,
+      "active": true,
+      "color": "#ffe5cc",
+      "shape": "tape",
+      "asset": "",
+      "decoration": ""
+    },
+    {
+      "id": "minimal",
+      "name": "Minimal",
+      "category": "Paper",
+      "order": 6,
+      "active": true,
+      "color": "#fffdf9",
+      "shape": "plain",
+      "asset": "",
+      "decoration": ""
+    },
+    {
+      "id": "cutout",
+      "name": "Cutout",
+      "category": "Paper",
+      "order": 7,
+      "active": true,
+      "color": "#ffe5f0",
+      "shape": "scallop",
+      "asset": "",
+      "decoration": ""
+    }
+  ]
+}

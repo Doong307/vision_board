@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/imperial-script/400.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/caveat";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme static {
+  /* Typography */
+  --font-display: "Imperial Script", "Brush Script MT", cursive;
+  --font-body: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --font-handwritten: var(--font-display);
+
+  /* Foundation */
+  --color-canvas: #FFF4E5;
+  --color-surface: #FFFBF5;
+  --color-ink: #292923;
+  --color-text-primary: var(--color-ink);
+  --color-text-secondary: #71665E;
+  --color-border: #D7C6BB;
+
+  /* Brand */
+  --color-pink: #E99AAE;
+  --color-pink-soft: #F8DCE2;
+  --color-primary: #B52D43;
+  --color-on-primary: #FFF4E5;
+  --color-primary-hover: #9B263A;
+  --color-blue: #B4C8DE;
+  --color-blue-soft: #E4ECF4;
+  --color-secondary: var(--color-blue);
+  --color-on-secondary: var(--color-ink);
+  --color-navy: #334B65;
+  --color-green: #426044;
+  --color-yellow: #E9CB79;
+  --color-rose-dark: #853044;
+  --color-pearl: #FFFAF2;
+
+  /* Semantic UI */
+  --color-error: #9B263A;
+  --color-success: var(--color-green);
+  --color-focus: var(--color-navy);
+  --color-selected-bg: var(--color-blue-soft);
+  --color-selected-border: var(--color-navy);
+
+  /* Layout / shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --border-default: 1px solid var(--color-border);
+  --shadow-paper: 0 3px 10px rgba(51, 75, 101, 0.08);
+  --shadow-popover: 0 8px 24px rgba(41, 41, 35, 0.12);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-default: 200ms;
+  --duration-slow: 250ms;
+}
+
+:root {
+  --radius: var(--radius-lg);
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --popover: var(--color-surface);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-on-primary);
+  --secondary: var(--color-secondary);
+  --secondary-foreground: var(--color-on-secondary);
+  --muted: var(--color-blue-soft);
+  --muted-foreground: var(--color-text-secondary);
+  --accent: var(--color-pink-soft);
+  --accent-foreground: var(--color-rose-dark);
+  --destructive: var(--color-error);
+  --ring: var(--color-focus);
+  --border: var(--color-border);
+  --input: var(--color-text-secondary);
+  --popover-foreground: var(--color-ink);
+  --card-foreground: var(--color-ink);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card-foreground: var(--card-foreground);
+  --radius-xl: 20px;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    font-synthesis: none;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 700; line-height: 1.25; }
+  h2 { font-size: clamp(24px, 2.5vw, 28px); line-height: 1.3; }
+  h3 { font-size: 22px; line-height: 1.35; }
+  .display, .quote, .script-title {
+    font: 400 clamp(40px, 6vw, 80px)/1.35 var(--font-display);
+    letter-spacing: normal;
+    padding-inline: 0.12em;
+  }
+  .script-title { font-size: clamp(32px, 4vw, 48px); }
+  .quote { font-size: clamp(28px, 3vw, 36px); line-height: 1.4; }
+  small { font-size: 13px; line-height: 1.45; color: var(--muted-foreground); }
+  button, input { transition-duration: var(--duration-fast); }
+  button, a { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+/* Keep the transparent margins of the original PNG outside the header layout. */
+.wordmark {
+  display: block;
+  width: clamp(148px, 44vw, 212px);
+  aspect-ratio: 3.5;
+  overflow: hidden;
+}
+.wordmark img {
+  width: 130%;
+  max-width: none;
+  height: auto;
+  transform: translate(-11.5%, -17.5%);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="toggle-group-item"][data-pressed]:not(.choices *) {
+  background: var(--color-selected-bg);
+  color: var(--color-navy);
+  box-shadow: inset 0 0 0 1.5px var(--color-selected-border);
+}
+[data-slot="card"], [data-slot="dialog-content"] {
+  border: var(--border-default);
+  box-shadow: var(--shadow-paper);
+}
+[data-slot="dialog-content"] { box-shadow: var(--shadow-popover); }
+[data-slot="card-title"], [data-slot="dialog-title"] {
+  font: 600 20px/1.35 var(--font-heading);
+}
+[data-slot="dialog-title"] { padding-right: 36px; }
+@media (pointer: coarse) {
+  [data-slot="button"], [data-slot="input"], [data-slot="toggle-group-item"] { min-height: 44px; }
+  [data-slot="button"]:has(>svg:only-child) { min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.pattern-pink-stripe {
+  background-color: var(--color-pink-soft);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-pink) 0 18px,
+    var(--color-pink-soft) 18px 36px
+  );
+}
+
+.pattern-blue-stripe {
+  background-color: var(--color-blue-soft);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-blue) 0 12px,
+    var(--color-blue-soft) 12px 24px
+  );
+}
+
+.pattern-ribbon {
+  background: var(--color-surface) url("/assets/backgrounds/cherry-ribbon.svg") repeat;
+  background-size: 128px;
+}

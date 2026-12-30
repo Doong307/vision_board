@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "size": {
+    "width": 512,
+    "height": 512
+  },
+  "stickers": [
+    {
+      "id": "hello-2027",
+      "category": "new-year-2027",
+      "src": "01-new-year-2027/hello-2027.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "lucky-envelope",
+      "category": "new-year-2027",
+      "src": "01-new-year-2027/lucky-envelope.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "party-popper",
+      "category": "new-year-2027",
+      "src": "01-new-year-2027/party-popper.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "new-year-calendar",
+      "category": "new-year-2027",
+      "src": "01-new-year-2027/new-year-calendar.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "good-luck-lantern",
+      "category": "new-year-2027",
+      "src": "01-new-year-2027/good-luck-lantern.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "fresh-start",
+      "category": "new-year-2027",
+      "src": "01-new-year-2027/fresh-start.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "sweet-heart",
+      "category": "hearts-and-bows",
+      "src": "02-hearts-and-bows/sweet-heart.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "ribbon-bow",
+      "category": "hearts-and-bows",
+      "src": "02-hearts-and-bows/ribbon-bow.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "love-letter",
+      "category": "hearts-and-bows",
+      "src": "02-hearts-and-bows/love-letter.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "double-hearts",
+      "category": "hearts-and-bows",
+      "src": "02-hearts-and-bows/double-hearts.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "heart-sparkle",
+      "category": "hearts-and-bows",
+      "src": "02-hearts-and-bows/heart-sparkle.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "love-you",
+      "category": "hearts-and-bows",
+      "src": "02-hearts-and-bows/love-you.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "happy-flower",
+      "category": "nature-and-bloom",
+      "src": "03-nature-and-bloom/happy-flower.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "strawberry",
+      "category": "nature-and-bloom",
+      "src": "03-nature-and-bloom/strawberry.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "little-cherries",
+      "category": "nature-and-bloom",
+      "src": "03-nature-and-bloom/little-cherries.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "sprout",
+      "category": "nature-and-bloom",
+      "src": "03-nature-and-bloom/sprout.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "butterfly",
+      "category": "nature-and-bloom",
+      "src": "03-nature-and-bloom/butterfly.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "sunny-day",
+      "category": "nature-and-bloom",
+      "src": "03-nature-and-bloom/sunny-day.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "coffee-cup",
+      "category": "little-joys",
+      "src": "04-little-joys/coffee-cup.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "mini-camera",
+      "category": "little-joys",
+      "src": "04-little-joys/mini-camera.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "open-book",
+      "category": "little-joys",
+      "src": "04-little-joys/open-book.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "headphones",
+      "category": "little-joys",
+      "src": "04-little-joys/headphones.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "little-cake",
+      "category": "little-joys",
+      "src": "04-little-joys/little-cake.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "tiny-suitcase",
+      "category": "little-joys",
+      "src": "04-little-joys/tiny-suitcase.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "sparkle-trio",
+      "category": "doodles",
+      "src": "05-doodles/sparkle-trio.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "smiley",
+      "category": "doodles",
+      "src": "05-doodles/smiley.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "curly-arrow",
+      "category": "doodles",
+      "src": "05-doodles/curly-arrow.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "little-cloud",
+      "category": "doodles",
+      "src": "05-doodles/little-cloud.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "moon-and-stars",
+      "category": "doodles",
+      "src": "05-doodles/moon-and-stars.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "rainbow",
+      "category": "doodles",
+      "src": "05-doodles/rainbow.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "you-got-this",
+      "category": "affirmations",
+      "src": "06-affirmations/you-got-this.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "little-by-little",
+      "category": "affirmations",
+      "src": "06-affirmations/little-by-little.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "dream-big",
+      "category": "affirmations",
+      "src": "06-affirmations/dream-big.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "soft-life",
+      "category": "affirmations",
+      "src": "06-affirmations/soft-life.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "good-things",
+      "category": "affirmations",
+      "src": "06-affirmations/good-things.svg",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "trust-yourself",
+      "category": "affirmations",
+      "src": "06-affirmations/trust-yourself.svg",
+      "width": 512,
+      "height": 512
+    }
+  ]
+}
