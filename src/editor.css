@@ -344,9 +344,9 @@ main[data-editing="true"] .doodle {
   background: #fff9;
   border-radius: 24%;
   color: var(--foreground);
-  font-size: 8cqw;
+  display: grid;
+  place-items: center;
   padding: 0;
-  text-align: center;
 }
 .under {
   gap: 6px;
@@ -425,7 +425,6 @@ main[data-editing="true"] .doodle {
   .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; }
   .tabs button { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; min-height: 58px; padding: 5px 3px; border: 1px solid color-mix(in srgb, var(--color-border) 72%, white); border-radius: 14px; background: var(--color-surface); font-size: 11px; line-height: 1.15; }
   .tabs button[data-pressed] { border-color: var(--color-rose-dark); background: var(--color-rose-dark); color: white; box-shadow: 0 4px 10px color-mix(in srgb, var(--color-rose-dark) 22%, transparent); }
-  .tab-glyph { font-size: 17px; font-weight: 700; line-height: 1; }
   .templates > .choices, .templates > .words { margin-top: 14px; }
   .actions { order: 4; position: static; display: block; padding: 0; border: 0; background: transparent; }
   .intro p {
@@ -477,8 +476,9 @@ main[data-editing="true"] .doodle {
 .tools svg {
   padding: min(3cqw, 1.5cqh);
 }
-.dock span {
-  font-size: min(8cqw, 4cqh);
+.dock svg {
+  width: 65%;
+  height: 65%;
 }
 .tabs {
   width: 100%;

@@ -211,7 +211,7 @@ These are starting stripe widths, not fixed asset specifications. Adjust scale f
 | Primary button | Cherry Red fill, cream text, Plus Jakarta Sans 600, 12px or pill radius; clearly labeled, visible hover/focus/disabled states |
 | Secondary button | Powder Blue fill, Ink or Navy text; alternative neutral surface with thin outline for lower-emphasis actions |
 | Tertiary action | Text or simple icon button; Ink/Navy; subtle hover surface |
-| Icon button | Iconfolk outline icon with organic rounded lines; use the icon system below, accessible name, clear selected and focus states |
+| Icon button | Doodle Icons outline icon with organic rounded lines; use the icon system below, accessible name, clear selected and focus states |
 | Navigation | Plus Jakarta Sans, clear labels; active state marked with subtle blue or blush surface plus dark text; avoid decorative clutter |
 | Board card | Neutral paper base, 12–16px radius, subtle border; prominent board preview, clear title and actions |
 | Template preview card | Expressive artwork and patterned preview; regular functional card boundary; decorative scallop may appear within preview |
@@ -226,30 +226,25 @@ Functional touch targets and spacing should be appropriate for mobile. Maintain 
 
 Decorative illustration, texture, and motion must never interfere with interaction. Avoid filler badges, unnecessary taglines, ornamental numbering, or redundant headings.
 
-### 5.1 Icon system — Iconfolk Draw (confirmed)
+### 5.1 Icon system — Doodle Icons (confirmed)
 
-Use **Iconfolk** as the single primary icon family for the functional UI. Select existing icons from the Iconfolk library, and use **Iconfolk Draw** to create original matching icons when the library does not contain the required symbol.
-
-- Browse the library: https://iconfolk.com/
-- Draw custom icons: https://iconfolk.com/draw/
-- Review the source license: https://iconfolk.com/license/
+Use the supplied **Doodle Icons** SVG set for functional controls. The shared components live in `src/components/icons.tsx`.
 
 | Property | Specification |
 |---|---|
 | Visual style | Organic, rounded outline; gentle hand-drawn appearance, recognizable silhouettes |
 | UI grid | Normalize displayed icons to 24 × 24 CSS px by default; 16–20px for dense controls and 32px for larger navigation or empty states |
-| Stroke | Target visually consistent 1.75–2px at 24px; preserve proportions when adapting the source SVG viewBox |
-| Stroke cap / join | Round |
+| Stroke | Reinforce the original paths with a thin, round-joined stroke in the same color |
 | Default color | Ink, `#292923` |
 | Active / selected color | Cherry Red, `#B52D43`, or Navy on a blue selected surface |
-| Fill | None unless a specific semantic icon requires a filled element |
+| Fill | Use `currentColor` for the filled SVG paths |
 | Format | Local SVG; use the source SVG viewBox, normalize optical sizing and use `currentColor` where practical |
 
-Prioritize a consistent visual family for back, close, add, text, photo, sticker, background, layers, undo/redo, download, crop, rotate, delete, zoom, settings, and navigation. Avoid mixing Lucide, Sketchyicons, or unrelated icon libraries for visible controls. Existing icon components may be retained as wrappers around the new SVG assets; do not blindly change imports until a suitable Iconfolk equivalent is verified. Never guess an npm package name or claim a React API that is not supplied by Iconfolk.
+Reuse the shared SVG components. When a symbol is missing, adapt a matching shape from the set.
 
 Treat icons as functional symbols, not as illustrations or stickers. Use accessible names for icon-only controls, a visible focus state, and adequate touch target area. Check icons against the actual UI at 16, 20 and 24px before accepting them.
 
-**Asset and license policy:** Iconfolk library icons can be used in commercial app interfaces without attribution, subject to its license. Do not redistribute or sell them as standalone assets, icon fonts, user-downloadable sticker packs, or stock icon collections, or register them as a trademark/logo. Use independently created original artwork for sellable or exportable creative sticker assets. Icons drawn by the team via Iconfolk Draw may be used in the project; distinguish those original drawings from downloaded library icons in the asset metadata. Recheck the applicable license when acquiring assets.
+**Asset policy:** Keep UI symbols separate from exportable artwork. Verify the source license before redistribution.
 
 ## 6. Background and pattern library
 
@@ -355,7 +350,7 @@ Suggested naming and local asset layout (adapt to the project's current architec
 ```text
 assets/
   icons/
-    iconfolk/
+    doodle/
   patterns/
     pink-candy-stripe.webp
     pink-ribbon-repeat.webp
@@ -399,7 +394,7 @@ Use existing product language and locale. Keep functional labels concise and avo
 
 1. Inspect the current app structure, theme tokens, font loading, component library, current asset catalogue, and board serialization/export implementation.
 2. Update shared typography and semantic color tokens first. Replace legacy brand and UI defaults (including Fraunces / Be Vietnam Pro and any older Bricolage Grotesque / Manrope overrides) with Imperial Script for expressive display and Plus Jakarta Sans for functional headings and body. Remove legacy theme overrides only when safe. Preserve data and content fonts that users explicitly selected.
-3. Apply tokens consistently to existing UI components. Adopt Iconfolk SVGs for functional icons; create matching original custom symbols in Iconfolk Draw if needed. Preserve layout and functionality; refactor only where needed.
+3. Apply tokens consistently to existing UI components. Use Doodle Icons for functional symbols. Preserve layout and functionality; refactor only where needed.
 4. Implement pink stripes and original ribbon-repeat patterns using the approved asset workflow. Keep functional chrome neutral and use branded decoration intentionally.
 5. Add or update original individual stickers and frames. Keep stable IDs and compatibility with existing saved boards. Never use screenshots of the visual references as shipping assets.
 6. Verify responsiveness, keyboard interaction, contrast, canvas editing, resource selection, and board export. Check the visual refresh does not regress existing features.
@@ -409,7 +404,7 @@ Use existing product language and locale. Keep functional labels concise and avo
 
 - [ ] Imperial Script 400 is used for short expressive display text, while Plus Jakarta Sans is used for functional headings, labels, controls, and body.
 - [ ] Calligraphic swashes and Vietnamese tone marks have adequate spacing and do not clip.
-- [ ] Functional icons follow the Iconfolk Draw outline style; icon sizing, accessible names, focus, and licensing are verified.
+- [ ] Functional icons follow the Doodle Icons outline style; icon sizing, accessible names, focus, and licensing are verified.
 - [ ] Vietnamese text displays correctly with loaded fonts and fallbacks.
 - [ ] Pink + powder blue define the creative identity; Cherry Red is the primary action accent.
 - [ ] Bows and pink vertical stripes are the two most recognizable brand patterns.
@@ -431,11 +426,11 @@ Place this file at the project root or in a stable documentation directory, e.g.
 
 Suggested instruction:
 
-> Follow manifestopia-styleguide-v2.md as the current visual source of truth. Restyle the existing application as Retro Coquette × Vintage Stationery using Imperial Script + Plus Jakarta Sans, pink and powder blue, original bows, pink candy stripes, and Iconfolk Draw outline icons. Use existing architecture and theme tokens. Preserve functionality, accessibility, user content, and board export. Generate or create only original or licensed pattern, frame, and sticker assets. Keep the editor chrome minimal and let the user's vision board carry the creative expression. Verify the rendered UI before completing the task.
+> Follow manifestopia-styleguide-v2.md as the current visual source of truth. Restyle the existing application as Retro Coquette × Vintage Stationery using Imperial Script + Plus Jakarta Sans, pink and powder blue, original bows, pink candy stripes, and Doodle Icons outline icons. Use existing architecture and theme tokens. Preserve functionality, accessibility, user content, and board export. Generate or create only original or licensed pattern, frame, and sticker assets. Keep the editor chrome minimal and let the user's vision board carry the creative expression. Verify the rendered UI before completing the task.
 
 ### Decision status
 
-**Confirmed by the product owner:** retro coquette direction inspired by supplied references; pink and blue retro as dominant colors; bows and pink stripes as signature patterns; sticker and background direction derived from the references without copying artwork; Imperial Script + Plus Jakarta Sans as the core font pairing; Iconfolk Draw as the functional icon system.
+**Confirmed by the product owner:** retro coquette direction inspired by supplied references; pink and blue retro as dominant colors; bows and pink stripes as signature patterns; sticker and background direction derived from the references without copying artwork; Imperial Script + Plus Jakarta Sans as the core font pairing; Doodle Icons as the functional icon system.
 
 **Recommended implementation defaults:** exact HEX values, new vanilla foundation, type sizes/weights, component micro-details, color distribution, additional supporting patterns, asset collections and names. Refine these defaults only for verified accessibility, existing implementation constraints, or explicit owner feedback.
 

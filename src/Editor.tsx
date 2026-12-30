@@ -18,6 +18,14 @@ import {
   Flashlight,
   Camera,
   Plus,
+  TemplateGrid,
+  PaintBucket,
+  Star,
+  Note,
+  Call,
+  Mail,
+  Globe,
+  Music,
 } from "./components/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -318,9 +326,10 @@ export default function App() {
             </>
           ) : (
             <div className="dock">
-              {["☎", "✉", "◉", "♫"].map((x) => (
-                <span key={x}>{x}</span>
-              ))}
+              <span><Call /></span>
+              <span><Mail /></span>
+              <span><Globe /></span>
+              <span><Music /></span>
             </div>
           )}
           <b />
@@ -438,10 +447,15 @@ export default function App() {
                 if (v.length) setPanel(v[0]);
               }}
             >
-              {["Bố cục", "Nền", "Nhãn dán", "Chữ"].map((x, i) => (
-                <ToggleGroupItem value={x} key={x}>
-                  <span className="tab-glyph" aria-hidden="true">{["▦", "◒", "✧", "Aa"][i]}</span>
-                  {x}
+              {[
+                { label: "Bố cục", Icon: TemplateGrid },
+                { label: "Nền", Icon: PaintBucket },
+                { label: "Nhãn dán", Icon: Star },
+                { label: "Chữ", Icon: Note },
+              ].map(({ label, Icon }) => (
+                <ToggleGroupItem value={label} key={label}>
+                  <Icon className="size-[18px]" />
+                  {label}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
